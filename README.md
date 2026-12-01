@@ -87,25 +87,29 @@ python -m app.benchmark
 All 22 automated tests passing.
 
 
+
 ## System Architecture
 
 ```mermaid
 flowchart TD
     A[User] --> B[HTML Order Form]
     B --> C[FastAPI Backend]
-    C --> D[Python Rules Engine]
-    D --> E[Business Rules JSON]
-    D --> F[Input Validation]
-    F --> G[Processed Order]
+    C --> D[Input Validator]
+    D --> E[Python Rules Engine]
+    E --> F[Rules JSON]
+    E --> G[Processed Order]
     G --> H[SQLite Database]
-    H --> I[Order Dashboard]
-    C --> J[Performance Metrics]
-    J --> I
+    C --> I[Persistent Performance Metrics]
+    C --> J[Application Logging]
+    H --> K[Business Dashboard]
+    I --> K
 
-    K[Playwright] --> B
-    L[Pytest] --> D
-    L --> H
+    L[Playwright] --> B
+    M[Pytest] --> C
+    M --> E
+    M --> H
 ```
+
 
 - Total: 17 passing tests
 
