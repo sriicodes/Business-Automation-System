@@ -1,8 +1,8 @@
+*.log
+logs/
+orders.db
 venv/
 __pycache__/
 .pytest_cache/
 *.pyc
-orders.db
 .env
-*.log
-logs/
