@@ -79,6 +79,28 @@ python -m app.benchmark
 - Python engine: 10 tests
 - Browser automation: 4 tests
 - Database: 3 tests
+
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[HTML Order Form]
+    B --> C[FastAPI Backend]
+    C --> D[Python Rules Engine]
+    D --> E[Business Rules JSON]
+    D --> F[Input Validation]
+    F --> G[Processed Order]
+    G --> H[SQLite Database]
+    H --> I[Order Dashboard]
+    C --> J[Performance Metrics]
+    J --> I
+
+    K[Playwright] --> B
+    L[Pytest] --> D
+    L --> H
+```
+
 - Total: 17 passing tests
 
 ## Purpose
