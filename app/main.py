@@ -16,6 +16,14 @@ from app.database import (
     get_warehouse_summary
 )
 app = FastAPI(title="Business Automation System")
+@app.get("/debug")
+def debug():
+    return {
+        "app_name": app.title,
+        "registered_routes": [
+            route.path for route in app.routes
+        ]
+    }
 
 logging.basicConfig(
     filename="business_automation.log",
