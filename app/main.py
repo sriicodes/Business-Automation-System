@@ -16,6 +16,9 @@ from app.database import (
     get_warehouse_summary
 )
 app = FastAPI(title="Business Automation System")
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
 @app.get("/debug")
 def debug():
     return {
