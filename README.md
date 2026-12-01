@@ -3,18 +3,34 @@
 
 A Python-based business automation application that processes orders using configurable business rules, automatically populates dependent fields, validates inputs, and stores processed records.
 
-## Features
 
-- Rule-based automatic field population
-- Python-based business logic
-- Input validation and error handling
-- SQLite database integration
-- FastAPI REST API
-- Web-based order entry form
-- Playwright browser automation
-- Pytest automated testing
-- Performance measurement and benchmarking
-- Order management dashboard
+## Advanced Features
+
+- Persistent performance metrics using SQLite.
+- Application logging for successful and failed orders.
+- Backend validation and error handling.
+- REST API testing using FastAPI TestClient.
+- Browser automation using Playwright.
+- Automated database and business logic testing.
+
+## Performance Benchmark
+
+The rules engine was benchmarked with 1,000 in-memory orders.
+
+- Successful operations: 1,000
+- Failed operations: 0
+- Execution time: approximately 0.0018 seconds in the recorded run.
+
+Note: This benchmark measures the in-memory rules engine, not complete API or database throughput.
+
+## Test Coverage
+
+22 automated tests passing across:
+- Business logic
+- Browser automation
+- Database operations
+- REST API endpoints
+
 
 ## Technology Stack
 
