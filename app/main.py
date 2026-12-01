@@ -43,10 +43,15 @@ class Order(BaseModel):
     quantity: int
     unit_price: float
 
-
 @app.get("/")
 def home():
-    return {"message": "Business Automation System is running"}
+    return {
+        "message": "Business Automation System is running",
+        "app_name": app.title,
+        "registered_routes": [
+            route.path for route in app.routes
+        ]
+    }
 
 @app.get("/form")
 def order_form():
