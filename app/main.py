@@ -1,4 +1,5 @@
 import time
+import logging
 from app.metrics import record_success, record_failure, get_metrics
 from fastapi.responses import FileResponse
 from fastapi import FastAPI, HTTPException
@@ -6,6 +7,14 @@ from pydantic import BaseModel
 from app.engine import process_order
 from app.database import create_table, save_order, get_all_orders
 app = FastAPI(title="Business Automation System")
+
+logging.basicConfig(
+    filename="business_automation.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 # Create database table
 create_table()
@@ -43,6 +52,11 @@ def create_order(order: Order):
         # Save processed order
         order_id = save_order(processed_order)
         record_success(start_time)
+        logger.info(
+    "Order %s processed successfully: %s",
+    order_id,
+    processed_order["product"]
+)
         return {
             "message": "Order processed successfully",
             "order_id": order_id,
@@ -51,6 +65,7 @@ def create_order(order: Order):
 
     except ValueError as error:
         record_failure()
+        logger.warning("Order processing failed: %s", error)
 
         raise HTTPException(
             status_code = 400,
@@ -58,14 +73,7 @@ def create_order(order: Order):
         )
 @app.get("/metrics")
 def performance_metrics():
-    data = get_metrics()
-
-    total = len(get_all_orders())
-
-    data["total_orders"] = total
-    data["successful_orders"] = total
-
-    return data
+    return get_metrics()
 
 @app.get("/orders")
 def get_orders():
