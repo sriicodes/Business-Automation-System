@@ -1,0 +1,23 @@
+
+{
+  "Electronics": {
+    "tax_rate": 18,
+    "warehouse": "W2",
+    "approval_level": "Manager"
+  },
+  "Clothing": {
+    "tax_rate": 12,
+    "warehouse": "W1",
+    "approval_level": "Automatic"
+  },
+  "Furniture": {
+    "tax_rate": 18,
+    "warehouse": "W3",
+    "approval_level": "Senior Manager"
+  },
+  "Groceries": {
+    "tax_rate": 5,
+    "warehouse": "W1",
+    "approval_level": "Automatic"
+  }
+}

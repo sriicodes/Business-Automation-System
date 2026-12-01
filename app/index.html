@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Automation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Business Automation System</h2>
+    <p>Enter order details below.</p>
+
+    <form id="orderForm">
+
+        <input id="product" placeholder="Product Name" required>
+
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option>Electronics</option>
+            <option>Clothing</option>
+            <option>Furniture</option>
+            <option>Groceries</option>
+        </select>
+
+        <input id="quantity" type="number"
+               placeholder="Quantity" min="1" required>
+
+        <input id="price" type="number"
+               placeholder="Unit Price" min="0" step="any" required>
+
+        <button type="submit">Process Order</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+document.getElementById("orderForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const order = {
+        product: document.getElementById("product").value,
+        category: document.getElementById("category").value,
+        quantity: Number(document.getElementById("quantity").value),
+        unit_price: Number(document.getElementById("price").value)
+    };
+
+    const response = await fetch("/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(order)
+    });
+
+    const result = await response.json();
+
+    document.getElementById("result").textContent =
+        JSON.stringify(result, null, 2);
+});
+</script>
+
+</body>
+</html>

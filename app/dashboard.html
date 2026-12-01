@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Automation Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+            color: #1f2937;
+        }
+
+        h1 { margin-bottom: 5px; }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .card p {
+            color: #6b7280;
+        }
+
+        .card h2 {
+            font-size: 28px;
+            margin-bottom: 0;
+        }
+
+        .table-container {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            white-space: nowrap;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .success {
+            color: #16a34a;
+        }
+
+        @media(max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Business Automation Dashboard</h1>
+<p class="subtitle">Order processing and performance overview</p>
+
+<div class="stats">
+
+    <div class="card">
+        <p>Total Orders</p>
+        <h2 id="totalOrders">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Successful Orders</p>
+        <h2 id="successfulOrders" class="success">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Failed Orders</p>
+        <h2 id="failedOrders">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Average Processing Time</p>
+        <h2 id="averageTime">0</h2>
+        <small>Seconds</small>
+    </div>
+
+</div>
+
+<div class="table-container">
+
+    <h2>Order History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Warehouse</th>
+                <th>Approval</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+
+        <tbody id="ordersTable"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+async function loadDashboard() {
+
+    const [ordersResponse, metricsResponse] =
+        await Promise.all([
+            fetch("/orders"),
+            fetch("/metrics")
+        ]);
+
+    const orders = await ordersResponse.json();
+    const metrics = await metricsResponse.json();
+
+    document.getElementById("totalOrders").textContent =
+        metrics.total_orders;
+
+    document.getElementById("successfulOrders").textContent =
+        metrics.successful_orders;
+
+    document.getElementById("failedOrders").textContent =
+        metrics.failed_orders;
+
+    document.getElementById("averageTime").textContent =
+        metrics.average_processing_time;
+
+    const table = document.getElementById("ordersTable");
+
+    table.innerHTML = "";
+
+    orders.forEach(order => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            order.id,
+            order.product,
+            order.category,
+            order.quantity,
+            order.warehouse,
+            order.approval_level,
+            "₹" + order.total_amount.toLocaleString("en-IN")
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
