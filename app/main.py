@@ -1,11 +1,20 @@
 import time
 import logging
+import csv
+import io
 from app.metrics import record_success, record_failure, get_metrics
+from fastapi.responses import StreamingResponse
 from fastapi.responses import FileResponse
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from app.engine import process_order
-from app.database import create_table, save_order, get_all_orders
+from app.database import (
+    create_table,
+    save_order,
+    get_all_orders,
+    get_category_summary,
+    get_warehouse_summary
+)
 app = FastAPI(title="Business Automation System")
 
 logging.basicConfig(
@@ -79,3 +88,105 @@ def performance_metrics():
 def get_orders():
     return get_all_orders()
 
+@app.get("/analytics/categories")
+def category_analytics():
+    return get_category_summary()
+
+@app.get("/analytics/warehouses")
+def warehouse_analytics():
+    return get_warehouse_summary()
+@app.get("/export/orders")
+def export_orders():
+
+    orders = get_all_orders()
+
+    if not orders:
+        raise HTTPException(
+            status_code=404,
+            detail="No orders available to export"
+        )
+
+    output = io.StringIO()
+
+    writer = csv.DictWriter(
+        output,
+        fieldnames=orders[0].keys()
+    )
+
+    writer.writeheader()
+    writer.writerows(orders)
+
+    output.seek(0)
+
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition":
+            "attachment; filename=orders_report.csv"
+        }
+    )
+@app.get("/export/categories")
+def export_categories():
+
+    data = get_category_summary()
+
+    if not data:
+        raise HTTPException(
+            status_code=404,
+            detail="No category data available"
+        )
+
+    output = io.StringIO()
+
+    writer = csv.DictWriter(
+        output,
+        fieldnames=data[0].keys()
+    )
+
+    writer.writeheader()
+    writer.writerows(data)
+
+    output.seek(0)
+
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition":
+            "attachment; filename=category_report.csv"
+        }
+    )
+
+
+@app.get("/export/warehouses")
+def export_warehouses():
+
+    data = get_warehouse_summary()
+
+    if not data:
+        raise HTTPException(
+            status_code=404,
+            detail="No warehouse data available"
+        )
+
+    output = io.StringIO()
+
+    writer = csv.DictWriter(
+        output,
+        fieldnames=data[0].keys()
+    )
+
+    writer.writeheader()
+    writer.writerows(data)
+
+    output.seek(0)
+
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition":
+            "attachment; filename=warehouse_report.csv"
+        }
+    )

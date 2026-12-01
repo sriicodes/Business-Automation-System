@@ -158,3 +158,54 @@ def get_order_count():
     connection.close()
 
     return count
+
+def get_category_summary():
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT
+            category,
+            COUNT(*) AS total_orders,
+            SUM(total_amount) AS total_revenue
+        FROM orders
+        GROUP BY category
+    """)
+
+    rows = cursor.fetchall()
+    connection.close()
+
+    return [
+        {
+            "category": row[0],
+            "total_orders": row[1],
+            "total_revenue": row[2]
+        }
+        for row in rows
+    ]
+
+def get_warehouse_summary():
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT
+            warehouse,
+            COUNT(*) AS total_orders,
+            SUM(total_amount) AS total_revenue
+        FROM orders
+        GROUP BY warehouse
+        ORDER BY total_revenue DESC
+    """)
+
+    rows = cursor.fetchall()
+    connection.close()
+
+    return [
+        {
+            "warehouse": row[0],
+            "total_orders": row[1],
+            "total_revenue": row[2]
+        }
+        for row in rows
+    ]
