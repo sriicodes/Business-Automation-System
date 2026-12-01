@@ -74,11 +74,17 @@ python -m pytest -v
 
 python -m app.benchmark
 
-## Test Results
+## Testing
 
-- Python engine: 10 tests
-- Browser automation: 4 tests
-- Database: 3 tests
+| Component | Tests |
+|---|---:|
+| Business Logic | 10 |
+| Browser Automation (Playwright) | 4 |
+| Database (SQLite) | 3 |
+| API Testing (FastAPI) | 5 |
+| Total | 22 |
+
+All 22 automated tests passing.
 
 
 ## System Architecture
